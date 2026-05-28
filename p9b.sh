@@ -1,10 +1,14 @@
 clear
-for i in $*
+
+for i in "$@"
 do
-if [ -d "$i" ]
-then
-echo "File $i is a directory file"
-else
-echo "File $i is an ordinary file and it contains `cat "$i" | wc -l` lines"
-fi
+    if [ -d "$i" ]
+    then
+        echo "$i is a directory"
+    elif [ -f "$i" ]
+    then
+        echo "$i is a regular file and it contains $(wc -l < "$i") lines"
+    else
+        echo "$i does not exist or is not accessible"
+    fi
 done

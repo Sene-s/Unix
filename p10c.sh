@@ -1,13 +1,17 @@
-Sum=0
+sum=0
 count=$#
+
 if [ $count -lt 1 ]
 then
-echo "No ARGUMENTS ENTERED"
-exit
+    echo "NO ARGUMENTS ENTERED"
+    exit
 fi
-for i in $*
+
+for i in "$@"
 do
-Sum=`expr $Sum + $i`
+    sum=$((sum + i))
 done
-average=$(echo "Scale=2; $Sum / $count" | bc)
+
+average=$(echo "scale=2; $sum / $count" | bc)
+
 echo "Average of given $count numbers is $average"
